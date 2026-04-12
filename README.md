@@ -1,9 +1,8 @@
-# 토스 NEXT ML CHALLENGE — 광고 클릭 예측(CTR) 모델 개발
+# 🖱️ 토스 NEXT ML CHALLENGE — 광고 클릭 예측(CTR) 모델 개발
 
 > **DACON 공식 대회** | [대회 링크](https://www.dacon.io/en/competitions/official/236575/overview/description)  
 > **주최** : 토스(Toss) × DACON  
 > **기간** : 2025.09.08 ~ 2025.10.13 09:59  
-> **평가 지표** : ROC-AUC
 
 ---
 
@@ -261,8 +260,6 @@ OOV 가 존재하는 고카디널리티 컬럼에 아래 전략을 적용한다.
 
 ### 4.5 데이터 불균형 처리
 
-`02_imbalance_handling.ipynb` 에서 세 가지 전략을 비교한다.
-
 | 전략 | 설명 | 장점 | 단점 |
 |---|---|---|---|
 | **다운샘플링** | 다수 클래스(0)를 소수 클래스(1) × N배로 축소 | 빠른 학습, 메모리 절약 | 다수 클래스 정보 손실 |
@@ -270,8 +267,6 @@ OOV 가 존재하는 고카디널리티 컬럼에 아래 전략을 적용한다.
 | **Loss 가중치** | `BCEWithLogitsLoss(pos_weight=n0/n1)` | 데이터 변경 없이 보정 | 학습 불안정 가능성 |
 
 **최종 선택** : 다운샘플링(0:1 = 2:1) + `pos_weight` 으로 잔여 불균형 보정
-
-![불균형 처리 전략 비교](figures/eval/imbalance_strategy_comparison.png)
 
 ---
 
@@ -289,7 +284,7 @@ OOV 가 존재하는 고카디널리티 컬럼에 아래 전략을 적용한다.
 
 ### 5.2 SimpleMLP
 
-시퀀스를 사용하지 않는 순수 MLP 베이스라인.
+시퀀스를 사용하지 않는 순수 MLP 베이스라인.  
 시퀀스 인코딩의 기여도를 측정하기 위한 기준점으로 사용한다.
 
 ```
@@ -305,7 +300,7 @@ x_group   [B, H] ┘
 
 ### 5.3 TabularSeqModelV1
 
-BatchNorm + 인라인 LSTM + Deep MLP.
+BatchNorm + 인라인 LSTM + Deep MLP.  
 피처 교차 없이 concat → MLP 구조로 시퀀스 인코딩 기준을 설정한다.
 
 ```
@@ -323,7 +318,7 @@ x_seq     [B, T] ─────────────────────
 
 ### 5.4 TabularSeqModelDCN
 
-그룹별 선형 투영 + 인라인 LSTM + CrossLayer.
+그룹별 선형 투영 + 인라인 LSTM + CrossLayer.  
 압축된 표현에서 DCN 스타일 피처 교차를 명시적으로 학습한다.
 
 ```
@@ -345,7 +340,7 @@ x_seq     [B, T] ──► LSTM ──► h_n ───────────�
 
 ### 5.5 CTRModelLSTM
 
-SeqLSTMEncoder 모듈화 + 양방향 LSTM + CrossLayer + 경량 MLP.
+SeqLSTMEncoder 모듈화 + 양방향 LSTM + CrossLayer + 경량 MLP.  
 TabularSeqModelDCN 에서 투영 레이어를 제거하고 시퀀스 인코더를 재사용 가능한 모듈로 분리한다.
 
 ```
