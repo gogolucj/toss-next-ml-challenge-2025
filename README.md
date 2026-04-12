@@ -1,4 +1,4 @@
-# 🖱️ 토스 NEXT ML CHALLENGE — 광고 클릭 예측(CTR) 모델 개발
+# 📢 토스 NEXT ML CHALLENGE — 광고 클릭 예측(CTR) 모델 개발
 
 > **DACON 공식 대회** | [대회 링크](https://www.dacon.io/en/competitions/official/236575/overview/description)  
 > **주최** : 토스(Toss) × DACON  
