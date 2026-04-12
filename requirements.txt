@@ -1,0 +1,20 @@
+# 데이터 처리
+numpy
+pandas
+pyarrow
+duckdb
+
+# 피처 엔지니어링
+mmh3
+pytz
+
+# 머신러닝
+scikit-learn
+torch
+
+# 시각화
+matplotlib
+seaborn
+
+# 유틸리티
+tqdm
